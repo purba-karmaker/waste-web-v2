@@ -1,0 +1,335 @@
+@font-face {
+  font-family: DM;
+  src: url(dm-sans-latin-wght-normal.woff2);
+}
+@font-face {
+  font-family: Fraunces;
+  src: url(fraunces-latin-wght-normal.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fafaf3;
+  color: #163e31;
+  font:
+    16px DM,
+    Arial,
+    sans-serif;
+}
+main,
+nav {
+  width: min(1120px, 91%);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid #dde2d6;
+}
+nav,
+.logo,
+#links,
+.hero,
+.chips,
+.fields,
+.numbers {
+  display: flex;
+  align-items: center;
+}
+nav,
+.hero,
+.numbers {
+  justify-content: space-between;
+}
+nav {
+  height: 82px;
+}
+.logo {
+  font: 700 29px Fraunces;
+  letter-spacing: -1.4px;
+  gap: 7px;
+  color: #153e31;
+}
+a,
+button {
+  cursor: pointer;
+  text-decoration: none;
+  color: #226841;
+  font: 650 15px DM;
+}
+button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+a:hover,
+button:hover {
+  text-decoration: underline;
+}
+#links {
+  gap: 34px;
+}
+#links a {
+  padding: 10px 0;
+  color: #546257;
+}
+#links .active {
+  color: #167042;
+  box-shadow: 0 2px #248050;
+}
+#help,
+.chips button,
+.secondary {
+  border: 1px solid #ced9cc;
+  border-radius: 40px;
+  padding: 10px 17px;
+}
+#help span {
+  display: inline-block;
+  border: 1.5px solid;
+  border-radius: 100%;
+  width: 18px;
+  font-size: 12px;
+  margin-left: 5px;
+}
+.hero {
+  padding: 36px 0 32px;
+}
+.hero img {
+  width: 45%;
+}
+small {
+  font: bold 12px DM;
+  color: #30794c;
+  letter-spacing: 1.8px;
+}
+i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #40975a;
+  margin-right: 6px;
+}
+h1,
+h2,
+h3 {
+  font: 600 30px/1.12 Fraunces;
+  letter-spacing: -1px;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(42px, 5.6vw, 78px);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  margin: 17px 0;
+}
+em {
+  color: #33824f;
+  font-weight: 520;
+}
+p,
+li {
+  line-height: 1.55;
+  color: #536459;
+  margin: 9px 0 18px;
+}
+.hero p {
+  font-size: 18px;
+  max-width: 485px;
+  margin: 18px 0 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  gap: 24px;
+}
+article,
+dialog {
+  background: white;
+  padding: 31px;
+  border: 1px solid #dce3d7;
+  border-radius: 23px;
+  box-shadow: 0 4px 10px #163e3105;
+}
+dialog {
+  max-width: min(500px, 94%);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #123a3180;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  margin-top: 21px;
+}
+textarea,
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cfd8cf;
+  border-radius: 11px;
+  color: inherit;
+  font: 400 15px DM;
+  background: #fdfefb;
+  margin-top: 8px;
+  outline-color: #33824f;
+}
+textarea {
+  height: 87px;
+  resize: vertical;
+}
+.chips {
+  gap: 7px;
+  font-size: 13px;
+  margin-top: 11px;
+  color: #536459;
+  flex-wrap: wrap;
+}
+.chips button {
+  font-size: 12px;
+  padding: 5px 11px;
+  background: #f4f8ef;
+  border-color: #e0e9dc;
+}
+.fields {
+  gap: 14px;
+}
+.fields label {
+  flex: 1;
+  min-width: 0;
+}
+.fields label:first-child {
+  flex: 1.45;
+}
+.primary {
+  width: 100%;
+  border-radius: 12px;
+  background: #19633e;
+  color: white;
+  padding: 15px;
+  margin-top: 24px;
+  font-size: 17px;
+}
+.primary:hover {
+  background: #134b32;
+  text-decoration: none;
+}
+.note,
+footer {
+  font-size: 13px;
+  color: #617166;
+  margin-top: 12px;
+  text-align: center;
+}
+.stats {
+  background: #e6f2dc;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 90px;
+}
+.stats svg {
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 80px;
+}
+.numbers {
+  gap: 15px;
+  margin: 20px 0;
+  justify-content: flex-start;
+}
+.numbers div {
+  flex: 1;
+  font-size: 14px;
+}
+.numbers div + div {
+  border-left: 1px solid #b5cbb1;
+  padding-left: 18px;
+}
+strong {
+  font: 600 35px Fraunces;
+  display: block;
+  overflow-wrap: anywhere;
+}
+strong span {
+  font: 600 17px DM;
+}
+.mini,
+#list article,
+#history article {
+  margin-top: 18px;
+}
+h3 {
+  font-size: 23px;
+}
+footer {
+  padding: 32px 0;
+}
+section:not(#home) {
+  margin: 45px auto;
+  max-width: 810px;
+  overflow-wrap: anywhere;
+}
+.secondary {
+  margin: 15px 6px 0 0;
+}
+#results article {
+  margin-top: 22px;
+}
+@media (max-width: 800px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  nav {
+    flex-wrap: wrap;
+    height: 112px;
+  }
+  #links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 19px;
+  }
+  #links a {
+    font-size: 14px;
+  }
+  .hero {
+    display: block;
+    position: relative;
+    padding: 29px 0;
+  }
+  .hero img {
+    width: 190px;
+    display: block;
+    margin: 12px auto -15px;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  article {
+    padding: 21px;
+  }
+  .fields {
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+  .fields label:first-child {
+    flex: 100%;
+  }
+  h2 {
+    font-size: 25px;
+  }
+  .logo {
+    font-size: 24px;
+  }
+  #help {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}

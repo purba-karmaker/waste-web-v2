@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Waste Web · Local reuse</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <nav>
+      <a class="logo" href="#home"
+        ><svg width="38" height="38" viewBox="0 0 40 40" fill="#24764a">
+          <path d="M17 35Q-2 33 2 9Q20 11 17 35M20 31Q14 3 38 2Q41 30 20 31" />
+          <path
+            d="M19 38L8 19m11 19Q19 24 31 12"
+            stroke="#f9faf2"
+            stroke-width="2"
+            fill="none"
+          /></svg
+        >Waste Web</a
+      >
+      <div id="links">
+        <a href="#home">Analyze</a><a href="#feed">Community feed</a
+        ><a href="#impact">My impact</a>
+      </div>
+      <button id="help">How it works <span>?</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="home">
+      <div class="hero">
+        <div>
+          <small><i></i> LOCAL REUSE NETWORK</small>
+          <h1>Nothing is waste.<br /><em>Just misplaced.</em></h1>
+          <p>
+            Find creative ways to reuse your stuff and connect with people
+            nearby who can give it a second life.
+          </p>
+        </div>
+        <img
+          src="box.svg"
+          alt="A box of books, a glass bottle and a leafy plant"
+        />
+      </div>
+      <div class="columns">
+        <article>
+          <h2>What are you letting go of?</h2>
+          <form id="entry">
+            <label
+              >Item description<textarea
+                required
+                maxlength="300"
+                name="description"
+                placeholder="e.g. A stack of clean cardboard moving boxes"
+              ></textarea>
+            </label>
+            <div class="chips">
+              Try<button type="button">Cardboard boxes</button
+              ><button type="button">Old jeans</button
+              ><button type="button">Glass jars</button>
+            </div>
+            <div class="fields">
+              <label>Material<select name="category"></select></label
+              ><label
+                >Weight (kg)<input
+                  name="kg"
+                  required
+                  type="number"
+                  min=".01"
+                  max="10000"
+                  step=".01"
+                  placeholder="2.5" /></label
+              ><label
+                >US ZIP code<input
+                  name="zip"
+                  inputmode="numeric"
+                  pattern="[0-9]{5}"
+                  maxlength="5"
+                  required
+                  placeholder="10001"
+              /></label>
+            </div>
+            <button class="primary" id="submit">
+              ✧ &nbsp; Find reuse ideas &nbsp; →
+            </button>
+            <div class="note" id="mode"></div>
+          </form>
+        </article>
+        <aside>
+          <article class="stats">
+            <h2>Your impact</h2>
+            <p>From confirmed reuse</p>
+            <div id="totals"></div>
+            <a href="#impact">View my impact &nbsp; →</a>
+            <svg
+              viewBox="0 0 400 87"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <circle cx="308" cy="46" r="32" fill="#ffcf62" />
+              <path fill="#96c382" d="M0 55Q80 2 218 58Q324 18 400 38V90H0" />
+              <path
+                fill="#539c6a"
+                d="M0 49Q120 102 284 56Q355 32 400 52V90H0"
+              />
+              <path
+                fill="#247452"
+                d="M0 68Q90 40 235 87H0M250 87Q340 49 400 59V90Z"
+              />
+              <path
+                fill="#164e39"
+                d="M348 69l-12-1 11-22h-6l11-23 12 23h-6l11 22h-16v9h-5zM377 63h-10l12-26 12 26h-10v8h-4z"
+              />
+            </svg>
+          </article>
+          <article class="mini">
+            <h3>Community feed</h3>
+            <p>Explore available materials in your area.</p>
+            <a href="#feed">Browse items &nbsp; →</a>
+          </article>
+        </aside>
+      </div>
+    </section>
+    <section id="results" hidden></section>
+    <section id="feed" hidden>
+      <h1>Community feed</h1>
+      <p>Local demo · Sample listings and posts saved in this browser only.</p>
+      <input
+        type="search"
+        id="search"
+        placeholder="Search by item, material or ZIP"
+        aria-label="Search listings"
+      />
+      <div id="list"></div>
+    </section>
+    <section id="impact" hidden>
+      <h1>My impact</h1>
+      <p>
+        Illustrative estimates based on the weight of items you confirmed as
+        reused.
+      </p>
+      <article id="summary"></article>
+      <div id="history"></div>
+    </section>
+    <footer>
+      Waste Web · Portfolio demo &nbsp; / &nbsp; Original collaboration with
+      Kanishka Agarwal
+    </footer>
+  </main>
+  <dialog>
+    <h2>How it works</h2>
+    <p>
+      1. Describe a safe, reusable item and enter its total weight. Your ZIP
+      goes to Zippopotam.us for a city lookup.
+    </p>
+    <p>
+      2. Review ideas from Groq or the built-in guide. Check local rules and
+      confirm acceptance before visiting.
+    </p>
+    <p>
+      3. Post to the demo feed or mark the item reused. Only confirmed items
+      count toward your impact.
+    </p>
+    <p>
+      Data stays in this browser except for the ZIP lookup and, when enabled,
+      Groq analysis of the description, material and weight. Leave personal
+      details out.
+    </p>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</html>
