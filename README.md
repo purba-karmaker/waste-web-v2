@@ -37,7 +37,7 @@ PowerShell 7
     $env:GROQ_API_KEY = Read-Host 'Groq key' -MaskInput
     java -jar target/waste-web-1.0.jar
 
-Try Old jeans, then Find reuse ideas. A successful provider response shows Groq AI. The home status only indicates key presence. If needed set GROQ_MODEL to an available Groq chat model supporting JSON object output. Default is llama-3.3-70b-versatile. An unavailable model, invalid credential, timeout or rate limit activates the labeled guide.
+Try Denim offcuts, then Find reuse ideas. A successful provider response shows Groq AI. The home status only indicates key presence. If needed set GROQ_MODEL to an available Groq chat model supporting JSON object output. Default is openai/gpt-oss-20b. An unavailable model, invalid credential, timeout or rate limit activates the labeled guide.
 
 ## Demo walkthrough
 
@@ -51,5 +51,5 @@ Try Old jeans, then Find reuse ideas. A successful provider response shows Groq 
 - Edit src/main/resources/static/data.js to replace sample listings, directory entries, guide text, search terms and estimated factors. Use five-digit ZIP strings and matching material names. Keep the first three sample entries aligned with the example buttons.
 - localStorage holds posts and confirmations on one browser and origin. Clearing site data erases changes. No account, shared database, live reservations or notifications. The feed is a simulation. Confirm safe handling and local rules independently. Impact assumes each confirmed kilogram would otherwise go to landfill. Replace illustrative factors with sourced regional lifecycle data before making environmental claims.
 - The server binds to loopback. Before public deployment add authentication, storage, moderation, rate limiting and spending controls. Never expose the key in a static deployment.
-- Run ProviderCheck.main from a Java IDE with Maven test dependencies on the classpath for a local simulated Groq success and HTTP 429 check. No key required.
+- Run ProviderCheck.main from a Java IDE with Maven test dependencies on the classpath for a local simulated Groq success and HTTP error checks. No key required.
 - Fonts are DM Sans and Fraunces distributed via Fontsource. Licenses accompany the fonts.

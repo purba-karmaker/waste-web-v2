@@ -28,6 +28,12 @@ public class ProviderCheck {
             if (!app.analyze(item).ideas().equals(List.of("one","two","three"))) throw new AssertionError();
             status.set(429);
             if (!app.analyze(item).source().equals("Groq rate limit")) throw new AssertionError();
+            for (int code : new int[]{400,401,403,404,422,503}) {
+                status.set(code);
+                var error = app.analyze(item);
+                if (!error.source().contains("HTTP "+code) || !error.ideas().isEmpty())
+                    throw new AssertionError(code);
+            }
             System.out.println("Provider checks passed");
         } finally { server.stop(0); }
     }

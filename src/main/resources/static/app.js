@@ -16,8 +16,8 @@ $(".chips")
   .querySelectorAll("button")
   .forEach((button, i) => {
     button.onclick = () => {
-      fields.description.value = button.textContent;
-      fields.category.selectedIndex = i;
+      fields.description.value = samples[i].description;
+      fields.category.value = samples[i].category;
       fields.kg.value = samples[i].kg;
       fields.zip.value = samples[i].zip;
       fields.description.focus();
@@ -35,7 +35,7 @@ async function getJSON(url, options = {}) {
 getJSON("/api/health")
   .then((h) => {
     $("#mode").textContent = h.groqConfigured
-      ? "Groq enabled · Item details go to Groq. ZIP lookup via Zippopotam.us."
+      ? "Groq key detected · Connection checked on submission · Item details go to Groq. ZIP lookup via Zippopotam.us."
       : "Built-in guide · ZIP lookup via Zippopotam.us";
   })
   .catch(() => ($("#mode").textContent = "Local guide · Server offline"));
@@ -80,7 +80,9 @@ form.onsubmit = async (event) => {
   const matches = directory.filter(
     (m) => m.zip === zip && m.accepts.includes(item.category),
   );
-  const ideas = analysis.ideas.length ? analysis.ideas : guide.slice(1, 4);
+  const ideas = analysis.ideas.length
+    ? analysis.ideas
+    : localGuide(item, guide);
   const query = encodeURIComponent(guide[4] + " near " + zip);
   $("#results").innerHTML = `
    <a href="#home">← Edit item</a><h1>${escapeText(description)}</h1>
@@ -113,7 +115,7 @@ function save(item, done) {
 }
 function card(x) {
   const article = document.createElement("article");
-  article.innerHTML = `<small>${x.id ? (x.done ? "REUSED" : "YOUR POST") : "SAMPLE"}</small><h3>${escapeText(x.description)}</h3>
+  article.innerHTML = `<small>${x.id ? (x.done ? "REUSED" : "YOUR POST") : "SAMPLE · " + escapeText(x.owner)}</small><h3>${escapeText(x.description)}</h3>
  <p>${x.category} · ${x.kg} kg · ZIP ${x.zip}</p>`;
   function action(label, fn) {
     const b = document.createElement("button");
@@ -131,9 +133,7 @@ function card(x) {
     action("View pickup details", () => {
       const info = document.createElement("p");
       info.textContent =
-        "Public meetup in ZIP " +
-        x.zip +
-        " · Weekend pickup · Sample only, no real exchange.";
+        x.pickup + " · ZIP " + x.zip + " · Sample only, no real exchange.";
       article.querySelector("button").replaceWith(info);
     });
   return article;
@@ -143,7 +143,10 @@ function feed() {
   const items = [...posts, ...samples].filter(
     (x) =>
       !x.done &&
-      [x.description, x.category, x.zip].join(" ").toLowerCase().includes(q),
+      [x.description, x.category, x.zip, x.owner]
+        .join(" ")
+        .toLowerCase()
+        .includes(q),
   );
   $("#list").replaceChildren(...items.map(card));
   if (!items.length)
